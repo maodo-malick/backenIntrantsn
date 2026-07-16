@@ -1,7 +1,11 @@
-package com.groupeisi.intrantsnbackend.enums;
+package sn.intrantSn.enums;
 
 public enum CategorieIntrantEnum {
     SEMENCE,
     PESTICIDE,
-    HERBICIDE
+    HERBICIDE,
+    ENGRAIS,
+    PHYTOSANITAIRE,
+    AMENDEMENT
+
 }

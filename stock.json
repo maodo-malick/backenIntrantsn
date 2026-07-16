@@ -1,0 +1,6 @@
+{
+  "quantiteDisponible": 12000.0,
+  "seuilAlerte": 1500.0,
+  "typeIntrant": { "id": 3 },
+  "hangar": { "id": 2 }
+}

@@ -1,4 +1,6 @@
 package sn.intrantSn.repository;
 
-public interface IDistribution extends BaseCrud{
+import sn.intrantSn.entity.Distribution;
+
+public interface DistributionRepository extends BaseCrudRepository<Distribution,Long> {
 }

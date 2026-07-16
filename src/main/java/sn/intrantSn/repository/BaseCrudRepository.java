@@ -1,7 +1,9 @@
 package sn.intrantSn.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.NoRepositoryBean;
 
-public interface BaseCrud <T,ID> extends JpaRepository<T,ID> {
+@NoRepositoryBean
+public interface BaseCrudRepository<T,ID> extends JpaRepository<T,ID> {
 
 }

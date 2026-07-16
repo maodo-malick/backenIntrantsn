@@ -1,0 +1,6 @@
+{
+  "quantiteRecue": 500,
+  "referenceLivraison": "LIV-2026-001",
+  "hangar": { "id": 1 },
+  "typeIntrant": { "id": 1 }
+}

@@ -1,4 +1,10 @@
 package sn.intrantSn.repository;
 
-public interface IAgriculteur extends BaseCrud{
+import sn.intrantSn.entity.Agriculteur;
+
+import java.util.List;
+
+public interface AgriculteurRepository extends BaseCrudRepository<Agriculteur,Long> {
+    boolean existsByNumeroNational(String cni);
+    List<Agriculteur> findAgriculteursByRegion(String region);
 }

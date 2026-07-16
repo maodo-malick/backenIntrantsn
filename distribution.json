@@ -1,0 +1,18 @@
+{
+  "quantiteDistribuee": 250.0,
+  "dateDistribution": "2026-07-09T14:30:00",
+  "numeroBon": "BON-2026-00123",
+  "codeSecretSMS": "482910",
+  "typeIntrant": {
+    "id": 1
+  },
+  "agriculteur": {
+    "id": 1
+  },
+  "utilisateur": {
+    "id": 1
+  },
+  "quotaAllocation": {
+    "id": 1
+  }
+}

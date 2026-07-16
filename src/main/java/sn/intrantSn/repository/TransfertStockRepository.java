@@ -1,4 +1,6 @@
 package sn.intrantSn.repository;
 
-public interface ITransfertStock extends BaseCrud{
+import sn.intrantSn.entity.TransfertStock;
+
+public interface TransfertStockRepository extends BaseCrudRepository<TransfertStock,Long> {
 }

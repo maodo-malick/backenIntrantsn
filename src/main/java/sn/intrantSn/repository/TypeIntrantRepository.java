@@ -1,5 +1,7 @@
 package sn.intrantSn.repository;
 
-public interface ITypeIntrant extends BaseCrud{
+import sn.intrantSn.entity.TypeIntrant;
+
+public interface TypeIntrantRepository extends BaseCrudRepository<TypeIntrant,Long> {
 
 }

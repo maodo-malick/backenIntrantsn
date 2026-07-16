@@ -1,4 +1,7 @@
 package sn.intrantSn.service;
 
-public class RapportServiceImplements {
+import org.springframework.stereotype.Service;
+
+@Service
+public class RapportServiceImpl implements RapportService{
 }

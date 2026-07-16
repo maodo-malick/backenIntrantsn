@@ -1,0 +1,10 @@
+{
+  "nom": "Diop",
+  "prenom": "Ali",
+  "telephone": "7723500000",
+  "email": "ali.diop@intrantsn.sn",
+  "motDePasse": "Test1234",
+  "role": "DISTRIBUTEUR",
+  "matricule": "MAT001",
+  "region": "Dakar"
+}

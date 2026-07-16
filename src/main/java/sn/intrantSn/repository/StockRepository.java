@@ -1,4 +1,9 @@
 package sn.intrantSn.repository;
 
-public interface IStock extends BaseCrud{
+import sn.intrantSn.entity.Stock;
+
+import java.util.Optional;
+
+public interface StockRepository extends BaseCrudRepository<Stock,Long> {
+    Optional<Stock> findByHangarIdAndTypeIntrantId(Long hangarId, Long typeIntrantId);
 }

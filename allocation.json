@@ -1,0 +1,11 @@
+{
+  "agriculteur": {
+    "id": 1
+  },
+  "typeIntrant": {
+    "id": 2
+  },
+  "campagneAgricole": "2024-2025",
+  "quantiteAllouee": 500.0,
+  "actif": true
+}

@@ -1,4 +1,6 @@
 package sn.intrantSn.repository;
 
-public interface IHangar extends BaseCrud{
+import sn.intrantSn.entity.Hangar;
+
+public interface HangarRepository extends BaseCrudRepository<Hangar,Long> {
 }

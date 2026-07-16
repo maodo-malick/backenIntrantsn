@@ -1,8 +1,10 @@
 package sn.intrantSn.dto;
 
-import java.time.LocalDateTime;
+import lombok.Data;
 
-public class AgriculteurDto {
+import java.time.LocalDateTime;
+@Data
+public class AgriculteurResponseDto {
     private Long id;
     private String nom;
     private String prenom;
@@ -10,7 +12,7 @@ public class AgriculteurDto {
     private String region;
     private String departement;
     private String commune;
-    private Double surfaceExploitee;
+    private Double surfaceExploite;
     private String culturePrincipale;
     private LocalDateTime dateEnrolement;
 }

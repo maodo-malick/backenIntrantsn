@@ -1,4 +1,27 @@
 package sn.intrantSn.service;
 
-public class TypeIntrantServiceImpl {
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import sn.intrantSn.entity.TypeIntrant;
+import sn.intrantSn.repository.TypeIntrantRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class TypeIntrantServiceImpl  implements TypeIntrantService{
+    private final TypeIntrantRepository typeIntrantRepository;
+    @Override
+    public TypeIntrant creerTypeIntrant(TypeIntrant typeIntrant) {
+        typeIntrantRepository.save(typeIntrant);
+        return typeIntrant;
+    }
+
+    @Override
+    public List<TypeIntrant> listerTypeIntrants() {
+        List<TypeIntrant>typeIntrantList = new ArrayList<>();
+        typeIntrantList = typeIntrantRepository.findAll();
+        return typeIntrantList;
+    }
 }
