@@ -36,7 +36,7 @@ public class Utilisateur implements UserDetails {
     private RoleEnum role;
     @Enumerated(EnumType.STRING)
     private StatutEnum statut;
-    @Column(nullable = false)
+    @Column(nullable = false,unique = true)
     private String matricule;
     private LocalDateTime dateAjout;
     private String region;

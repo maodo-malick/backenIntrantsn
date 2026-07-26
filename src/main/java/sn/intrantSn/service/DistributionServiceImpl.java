@@ -1,31 +1,130 @@
 package sn.intrantSn.service;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import sn.intrantSn.entity.Utilisateur;
+import sn.intrantSn.entity.dto.DemandeDistribution;
 import sn.intrantSn.entity.Agriculteur;
 import sn.intrantSn.entity.Distribution;
-import sn.intrantSn.exception.AgriculteurNotFound;
-import sn.intrantSn.repository.AgriculteurRepository;
-import sn.intrantSn.repository.DistributionRepository;
-import sn.intrantSn.repository.QuotaAllocationRepository;
+import sn.intrantSn.entity.dto.DistributionResponseDto;
+import sn.intrantSn.exception.*;
+import sn.intrantSn.repository.*;
 
-import java.util.Optional;
+import java.time.LocalDateTime;
+import java.util.Random;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class DistributionServiceImpl implements DistributionService {
-    private final QuotaAllocationRepository quotaAllocationRepository;
+
     private final DistributionRepository distributionRepository;
     private final AgriculteurRepository agriculteurRepository;
+    private final QuotaAllocationRepository quotaAllocationRepository;
+    private final TypeIntrantRepository typeIntrantRepository;
+    private final UtilisateurRepository utilisateurRepository;
     private final StockService stockService;
+    private final DistributionCacheService cacheService;
+
     @Override
-    public Distribution enregistrerDistribution( Distribution distribution) {
-        Optional<Agriculteur> agriculteur = agriculteurRepository.findById(distribution.getAgriculteur().getId());
-        if (agriculteur.isEmpty()){
-            throw new AgriculteurNotFound("Aucun agriculteur avec cet identifiant");
+    public String initierDistribution(Distribution distribution) {
+
+        Agriculteur agriculteur = agriculteurRepository.findById(distribution.getAgriculteur().getId())
+                .orElseThrow(() -> new AgriculteurNotFound(
+                        "Agriculteur introuvable (ID: " + distribution.getAgriculteur().getId() + ")"));
+
+        if (agriculteur.getHangar() == null) {
+            throw new HangarInexistantException(
+                    "L'agriculteur (ID: " + agriculteur.getId() + ") n'est rattaché à aucun hangar.");
         }
-        if(quotaAllocationRepository.existsByAgriculteurIdAndTypeIntrantId())
+
+        Long idHangar = agriculteur.getHangar().getId();
+
+        if (!quotaAllocationRepository.existsByAgriculteurIdAndTypeIntrantIdAndActifTrue(
+                agriculteur.getId(), distribution.getTypeIntrant().getId())) {
+            throw new QuotaIntrouvableException("Aucun quota trouvé pour cet agriculteur et ce type d'intrant");
+        }
+
+        if (!stockService.verifierDisponibilite(distribution.getTypeIntrant().getId(), idHangar,
+                distribution.getQuantiteDistribuee())) {
+            throw new StockInsuffisantException("Stock insuffisant dans ce hangar.");
+        }
+
+        String code = genererCodeSMS();
+        LocalDateTime expiration = LocalDateTime.now().plusMinutes(10);
+
+        DemandeDistribution demande = new DemandeDistribution(
+                agriculteur.getId(),
+                distribution.getTypeIntrant().getId(),
+                idHangar,
+                distribution.getQuantiteDistribuee(),
+                code,
+                expiration,
+                distribution.getUtilisateur().getId()
+        );
+
+        String reference = cacheService.creerDemande(demande);
+
+        // TODO: envoi SMS réel — pour l'instant on log
+        System.out.println("Code SMS pour agriculteur " + agriculteur.getId() + " : " + code);
+
+        return reference;
+    }
+
+    @Override
+    public Distribution confirmerDistribution(String reference, String codeSaisi) {
+
+        DemandeDistribution demande = cacheService.recupererDemande(reference);
+
+        if (demande == null) {
+            throw new CodeExpireException("Référence invalide ou expirée.");
+        }
+
+        if (demande.expiration().isBefore(LocalDateTime.now())) {
+            cacheService.supprimerDemande(reference);
+            throw new CodeExpireException("Le code a expiré.");
+        }
+
+        if (!demande.code().equals(codeSaisi)) {
+            throw new CodeInvalideException("Code incorrect.");
+        }
+
+        if (!stockService.verifierDisponibilite(demande.typeIntrantId(), demande.hangarId(), demande.quantite())) {
+            throw new StockInsuffisantException("Stock insuffisant dans ce hangar.");
+        }
+
+        Distribution distribution = new Distribution();
+
+        distribution.setAgriculteur(agriculteurRepository.findById(demande.agriculteurId()).orElseThrow());
+        distribution.setTypeIntrant(typeIntrantRepository.findById(demande.typeIntrantId()).orElseThrow());
+        distribution.setUtilisateur(utilisateurRepository.findById(demande.utilisateurId()).orElseThrow());
+        distribution.setQuantiteDistribuee(demande.quantite());
+        Long seq = distributionRepository.prochainNumeroSequence();
+        String numeroBon = "BON-" + LocalDateTime.now().getYear() + "-" + String.format("%04d", seq);
+        distribution.setDateDistribution(LocalDateTime.now());
+        distribution.setNumeroBon(numeroBon);
+        Distribution enregistree = distributionRepository.save(distribution);
+        quotaAllocationRepository.findByAgriculteurIdAndTypeIntrantIdAndActifTrue(demande.agriculteurId(), demande.typeIntrantId())
+                .ifPresent(quota -> {
+                    quota.setActif(false);
+                    quotaAllocationRepository.save(quota);
+                });
+
+        stockService.decrementerStock(demande.typeIntrantId(), demande.hangarId(), demande.quantite());
+
+        cacheService.supprimerDemande(reference);
+
+        return enregistree;
+    }
+    //%d veut dire "insère ici un nombre entier"
+    //06 veut dire "sur 6 caractères de large, complète avec des zéros à gauche si le nombre
+    //String.format construit une chaîne de texte à partir d'un patron
+    private String genererCodeSMS() {
+        int code = new Random().nextInt(1_000_000);
+        return String.format("%06d", code);
+    }
+
+    @Override
+    public Distribution enregistrerDistribution(Distribution distribution) {
+        return null;
     }
 }

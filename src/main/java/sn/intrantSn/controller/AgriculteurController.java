@@ -5,9 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import sn.intrantSn.dto.AgriculteurResponseDto;
+import sn.intrantSn.entity.dto.AgriculteurResponseDto;
 import sn.intrantSn.entity.Agriculteur;
-import sn.intrantSn.repository.AgriculteurRepository;
 import sn.intrantSn.service.AgriculteurService;
 
 import java.util.List;

@@ -10,4 +10,5 @@ public interface HangarService {
     List<Hangar> listerHangars();
     Hangar getHangarById(Long id);
     Hangar desactiverHangar(Long id);
+    Hangar assignerGestionnaire(Long hangarId, Long utilisateurId);
 }

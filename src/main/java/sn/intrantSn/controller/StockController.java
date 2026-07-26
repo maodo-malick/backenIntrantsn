@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import sn.intrantSn.dto.StockResponseDto;
+import sn.intrantSn.entity.dto.StockResponseDto;
 import sn.intrantSn.entity.Stock;
 import sn.intrantSn.service.StockService;
 

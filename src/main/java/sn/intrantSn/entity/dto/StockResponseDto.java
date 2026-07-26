@@ -1,4 +1,4 @@
-package sn.intrantSn.dto;
+package sn.intrantSn.entity.dto;
 
 import lombok.Data;
 import sn.intrantSn.entity.Hangar;

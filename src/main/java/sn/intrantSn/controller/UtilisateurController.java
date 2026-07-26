@@ -8,11 +8,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import sn.intrantSn.dto.UtilisateurResponseDto;
+import sn.intrantSn.entity.dto.UtilisateurResponseDto;
 import sn.intrantSn.entity.Utilisateur;
 import sn.intrantSn.service.UtilisateurService;
-
-import java.net.http.HttpRequest;
 
 @RestController
 @RequestMapping("/api/utilisateurs")

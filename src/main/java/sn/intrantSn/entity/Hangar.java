@@ -1,5 +1,6 @@
 package sn.intrantSn.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -26,11 +27,17 @@ public class Hangar {
     @Column(nullable = false)
     private String adresse;
     @Column(nullable = false)
-    private Boolean actif = true;
+    private boolean actif = true;
     @OneToMany(mappedBy = "hangar", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Stock> stock;
     @OneToMany(mappedBy = "hangar", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<ReceptionIntrant> receptionIntrants;
     @OneToMany(mappedBy = "hangar")
+    @JsonIgnore
     private List<Agriculteur> agriculteurs;
+    @ManyToOne
+    @JoinColumn(name = "gestionnaire_id")
+    private Utilisateur gestionnaire;
 }

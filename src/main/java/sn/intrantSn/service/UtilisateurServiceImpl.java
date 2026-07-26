@@ -32,6 +32,9 @@ public class UtilisateurServiceImpl implements UtilisateurService, UserDetailsSe
             utilisateur.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
             utilisateur.setStatut(StatutEnum.ACTIF);
             utilisateur.setDateAjout(LocalDateTime.now());
+          Long seq = utilisateurRepository.prochainNumeroMatricule();
+          String matricule = "MAT" + String.format("%04d", seq);
+          utilisateur.setMatricule(matricule);
             utilisateurRepository.save(utilisateur);
       }
       return utilisateur;

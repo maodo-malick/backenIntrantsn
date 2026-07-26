@@ -35,4 +35,12 @@ public class StockServiceImpl implements StockService {
         stock.setDateDernierMaj(LocalDateTime.now());
         return stockRepository.save(stock);
     }
+    @Override
+    public Stock incrementerStock(Long typeIntrantId, Long hangarId, Double quantite) {
+        Stock stock = stockRepository.findByHangarIdAndTypeIntrantId(hangarId, typeIntrantId)
+                .orElseThrow(() -> new RuntimeException("Stock introuvable"));
+        stock.setQuantiteDisponible(stock.getQuantiteDisponible() + quantite);
+        stock.setDateDernierMaj(LocalDateTime.now());
+        return stockRepository.save(stock);
+    }
 }

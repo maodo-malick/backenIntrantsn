@@ -1,5 +1,6 @@
 package sn.intrantSn.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import sn.intrantSn.enums.CategorieIntrantEnum;
@@ -25,7 +26,9 @@ public class TypeIntrant {
     @Column(nullable = false)
     private String description;
     @OneToMany(mappedBy = "typeIntrant", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Stock> stockList;
     @OneToMany(mappedBy = "typeIntrant", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<ReceptionIntrant> receptionIntrantList;
 }

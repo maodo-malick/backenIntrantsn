@@ -1,4 +1,4 @@
-package sn.intrantSn.dto;
+package sn.intrantSn.entity.dto;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.JoinColumn;

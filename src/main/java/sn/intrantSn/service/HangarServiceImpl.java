@@ -3,7 +3,10 @@ package sn.intrantSn.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import sn.intrantSn.entity.Hangar;
+import sn.intrantSn.entity.Utilisateur;
+import sn.intrantSn.exception.HangarInexistantException;
 import sn.intrantSn.repository.HangarRepository;
+import sn.intrantSn.repository.UtilisateurRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,6 +16,7 @@ import java.util.Optional;
 
 public class HangarServiceImpl implements HangarService{
     private final HangarRepository hangarRepository;
+    private final UtilisateurRepository utilisateurRepository;
     @Override
     public Hangar creerHangar(Hangar hangar) {
         return hangarRepository.save(hangar);
@@ -35,5 +39,15 @@ public class HangarServiceImpl implements HangarService{
         return hangarRepository.save(hangar);
     }
 
+    @Override
+    public Hangar assignerGestionnaire(Long hangarId, Long utilisateurId) {
+        Hangar hangar = hangarRepository.findById(hangarId)
+                .orElseThrow(() -> new HangarInexistantException("Hangar introuvable (ID: " + hangarId + ")"));
+        Utilisateur utilisateur = utilisateurRepository.findById(utilisateurId)
+                .orElseThrow(() -> new RuntimeException("Utilisateur introuvable (ID: " + utilisateurId + ")"));
+
+        hangar.setGestionnaire(utilisateur);
+        return hangarRepository.save(hangar);
+    }
 
 }

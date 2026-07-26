@@ -1,0 +1,6 @@
+{
+  "agriculteur": { "id": 1 },
+  "typeIntrant": { "id": 2 },
+  "utilisateur": { "id": 2 },
+  "quantiteDistribuee": 50.0
+}

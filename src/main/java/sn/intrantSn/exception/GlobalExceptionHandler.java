@@ -15,7 +15,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(
                         HttpStatus.NOT_FOUND.value(),
-                        "Agriculteur introuvable",
+                        ex.getMessage(),
                         LocalDateTime.now(),
                         ""
                 ));
@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorResponse(
                         HttpStatus.CONFLICT.value(),
-                        "Quota existe déjà",
+                        ex.getMessage(),
                         LocalDateTime.now(),
                         ""
                 ));
@@ -37,10 +37,74 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(
                         HttpStatus.NOT_FOUND.value(),
-                        "Quota introuvable",
+                        ex.getMessage(),
                         LocalDateTime.now(),
                         ""
                 ));
     }
+    @ExceptionHandler(CodeExpireException.class)
+    public ResponseEntity<ErrorResponse>handleCodeExpire(CodeExpireException ex){
+        return ResponseEntity
+                .status(HttpStatus.GONE)
+                .body(new ErrorResponse(
+                        HttpStatus.GONE.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
+    @ExceptionHandler(CodeInvalideException.class)
+    public ResponseEntity<ErrorResponse>handleCodeinvalide(CodeInvalideException ex){
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""));
+    }
+    @ExceptionHandler(BaremeDejaExistantException.class)
+    public ResponseEntity<ErrorResponse>handleBaremeDejeExistant(BaremeDejaExistantException ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
+    @ExceptionHandler(TypeIntrantInexistant.class)
+    public ResponseEntity<ErrorResponse>handleTypeIntrantInexistant(TypeIntrantInexistant ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
+    @ExceptionHandler(CampagneNotFound.class)
+    public ResponseEntity<ErrorResponse>handleCampagneNotFound(CampagneNotFound ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
+    @ExceptionHandler(TransfertIntrouvableException.class)
+    public ResponseEntity<ErrorResponse>handleTransfertIntrouvable(TransfertIntrouvableException ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
+
     public record  ErrorResponse(int status, String message, LocalDateTime timestamp, String path){}
 }

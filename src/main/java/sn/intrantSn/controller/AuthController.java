@@ -4,13 +4,12 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
 
 import sn.intrantSn.config.JwtUtil;
-import sn.intrantSn.dto.AuthRequestDto;
-import sn.intrantSn.dto.AuthResponseDto;
+import sn.intrantSn.entity.dto.AuthRequestDto;
+import sn.intrantSn.entity.dto.AuthResponseDto;
 import sn.intrantSn.entity.Utilisateur;
 
 

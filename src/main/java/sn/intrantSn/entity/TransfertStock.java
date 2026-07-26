@@ -25,5 +25,7 @@ public class TransfertStock {
     @ManyToOne
     @JoinColumn(name = "hangar_destination_id")
     private Hangar hangarDestination;
-
+    @ManyToOne
+    @JoinColumn(name = "type_intrant_id")
+    private TypeIntrant typeIntrant;
 }

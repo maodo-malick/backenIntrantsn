@@ -10,8 +10,9 @@ public class QuotaAllocation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
-    private String campagneAgricole;
+    @ManyToOne
+    @JoinColumn(name = "campagne_id")
+    private Campagne campagne;
     @Column(nullable = false)
     @Positive(message = "La quantité doit être supérieure à 0")
     private Double quantiteAllouee;

@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import sn.intrantSn.dto.HangarResponseDto;
+import sn.intrantSn.entity.dto.HangarResponseDto;
 import sn.intrantSn.entity.Hangar;
 import sn.intrantSn.service.HangarService;
 
@@ -29,7 +29,7 @@ public class HangarController {
         responseDto.setCommune(hangarCree.getCommune());
         responseDto.setDepartement(hangarCree.getDepartement());
         responseDto.setAdresse(hangarCree.getAdresse());
-        responseDto.setActif(hangarCree.getActif());
+        responseDto.setActif(hangarCree.isActif());
         return ResponseEntity.ok(responseDto);
     }
     @GetMapping
@@ -45,5 +45,10 @@ public class HangarController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Hangar>desactiverHangar( @PathVariable Long id){
            return ResponseEntity.ok(hangarService.desactiverHangar(id));
+    }
+    @PutMapping("/{hangarId}/gestionnaire/{utilisateurId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Hangar> assignerGestionnaire(@PathVariable Long hangarId, @PathVariable Long utilisateurId) {
+        return ResponseEntity.ok(hangarService.assignerGestionnaire(hangarId, utilisateurId));
     }
 }
