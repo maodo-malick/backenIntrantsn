@@ -1,7 +1,10 @@
 package sn.intrantSn.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import sn.intrantSn.entity.Agriculteur;
 import sn.intrantSn.entity.Hangar;
 import sn.intrantSn.entity.Utilisateur;
 import sn.intrantSn.exception.HangarInexistantException;
@@ -23,8 +26,13 @@ public class HangarServiceImpl implements HangarService{
     }
 
     @Override
-    public List<Hangar> listerHangars() {
-        return hangarRepository.findAll();
+    public Page<Hangar> listerParRegion(String region, Pageable pageable) {
+        return hangarRepository.findByRegion(region,pageable);
+    }
+
+    @Override
+    public Page<Hangar> listerHangars(Pageable pageable) {
+        return hangarRepository.findAll(pageable);
     }
 
     @Override

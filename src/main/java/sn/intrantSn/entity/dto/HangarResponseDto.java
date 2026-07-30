@@ -13,4 +13,5 @@ public class HangarResponseDto {
     private String commune;
     private String adresse;
     private Boolean actif;
+    private UtilisateurResponseDto gestionnaire;
 }

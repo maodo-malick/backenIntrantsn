@@ -2,6 +2,9 @@ package sn.intrantSn.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -20,40 +23,35 @@ public class AgriculteurController {
     @PreAuthorize("hasAnyRole('ADMIN', 'DISTRIBUTEUR')")
     public ResponseEntity<AgriculteurResponseDto>enrollerAgriculteur(@RequestBody @Valid Agriculteur agriculteur){
         Agriculteur agriculteurCree = agriculteurService.enrollerAgriculteur(agriculteur);
-        AgriculteurResponseDto responseDto = new AgriculteurResponseDto();
-        responseDto.setSurfaceExploite(agriculteurCree.getSurfaceExploite());
-        responseDto.setId(agriculteurCree.getId());
-        responseDto.setDateEnrolement(agriculteurCree.getDateEnrolement());
-        responseDto.setPrenom(agriculteurCree.getPrenom());
-        responseDto.setNom(agriculteurCree.getNom());
-        responseDto.setCulturePrincipale(agriculteurCree.getCulturePrincipale());
-        responseDto.setDepartement(agriculteurCree.getDepartement());
-        responseDto.setCommune(agriculteurCree.getCommune());
-        responseDto.setRegion(agriculteurCree.getRegion());
-        responseDto.setId(agriculteurCree.getId());
-        responseDto.setTelephone(agriculteurCree.getTelephone());
-       return ResponseEntity.ok(responseDto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(toDto(agriculteurCree));
     }
-    @GetMapping("region/{region}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'DISTRIBUTEUR')")
-    public ResponseEntity<List<Agriculteur>> listerParRegion(@PathVariable String region){
-        return ResponseEntity.ok(agriculteurService.listerParRegion(region));
-    }
+
     @PutMapping("{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'DISTRIBUTEUR')")
     public ResponseEntity<AgriculteurResponseDto> modifierAgriculteur(@PathVariable Long id, @RequestBody Agriculteur agriculteur) {
         Agriculteur modifie = agriculteurService.modifierAgriculteur(id, agriculteur);
+
+        return ResponseEntity.ok(toDto(modifie));
+    }
+    @GetMapping("region/{region}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DISTRIBUTEUR')")
+    public ResponseEntity<Page<AgriculteurResponseDto>> listerParRegion(@PathVariable String region, Pageable pageable){
+     return ResponseEntity.ok(agriculteurService.listerParRegion(region,pageable).map(this::toDto));
+    }
+
+    private AgriculteurResponseDto toDto(Agriculteur a) {
         AgriculteurResponseDto dto = new AgriculteurResponseDto();
-        dto.setId(modifie.getId());
-        dto.setNom(modifie.getNom());
-        dto.setPrenom(modifie.getPrenom());
-        dto.setTelephone(modifie.getTelephone());
-        dto.setRegion(modifie.getRegion());
-        dto.setDepartement(modifie.getDepartement());
-        dto.setCommune(modifie.getCommune());
-        dto.setSurfaceExploite(modifie.getSurfaceExploite());
-        dto.setCulturePrincipale(modifie.getCulturePrincipale());
-        dto.setDateEnrolement(modifie.getDateEnrolement());
-        return ResponseEntity.ok(dto);
+        dto.setId(a.getId());
+        dto.setNom(a.getNom());
+        dto.setPrenom(a.getPrenom());
+        dto.setTelephone(a.getTelephone());
+        dto.setRegion(a.getRegion());
+        dto.setDepartement(a.getDepartement());
+        dto.setCommune(a.getCommune());
+        dto.setSurfaceExploite(a.getSurfaceExploite());
+        dto.setCulturePrincipale(a.getCulturePrincipale());
+        dto.setDateEnrolement(a.getDateEnrolement());
+        return dto;
     }
 }

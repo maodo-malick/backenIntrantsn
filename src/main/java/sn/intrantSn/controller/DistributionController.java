@@ -2,6 +2,7 @@ package sn.intrantSn.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -26,22 +27,6 @@ public class DistributionController {
         String reference = distributionService.initierDistribution(distribution);
         return ResponseEntity.ok(reference);
     }
-    @PostMapping
-    public ResponseEntity<DistributionResponseDto> enregistrerDistribution(@RequestBody @Valid Distribution distribution) {
-
-            Distribution nouvelleDistribution = distributionService.enregistrerDistribution(distribution);
-            DistributionResponseDto responseDto = new DistributionResponseDto();
-            responseDto.setNumeroBon(nouvelleDistribution.getNumeroBon());
-            responseDto.setAgriculteur(nouvelleDistribution.getAgriculteur().getNom()+" "+nouvelleDistribution.getAgriculteur().getPrenom());
-            responseDto.setTypeIntrant(nouvelleDistribution.getTypeIntrant().getDescription());
-            responseDto.setQuotaAllocation(nouvelleDistribution.getQuotaAllocation().getQuantiteAllouee());
-            responseDto.setQuantiteDistribuee(nouvelleDistribution.getQuantiteDistribuee());
-            responseDto.setHangar(nouvelleDistribution.getAgriculteur().getHangar().getNomHangar());
-            responseDto.setEmetteurDistribution(nouvelleDistribution.getUtilisateur().getNom() + " " +nouvelleDistribution.getUtilisateur().getPrenom());
-            responseDto.setDateDistribution(nouvelleDistribution.getDateDistribution());
-            return  ResponseEntity.ok(responseDto);
-
-        }
     @PostMapping("/confirmer")
     public ResponseEntity<DistributionResponseDto> confirmerDistribution(
             @RequestParam String reference,
@@ -54,11 +39,13 @@ public class DistributionController {
         responseDto.setAgriculteur(distribution.getAgriculteur().getNom() + " " + distribution.getAgriculteur().getId());
         responseDto.setTypeIntrant(distribution.getTypeIntrant().getDescription());
         responseDto.setQuantiteDistribuee(distribution.getQuantiteDistribuee());
+        responseDto.setMontantAttendu(distribution.getMontantAttendu());
         responseDto.setHangar(distribution.getAgriculteur().getHangar().getNomHangar());
         responseDto.setEmetteurDistribution(distribution.getUtilisateur().getNom() + " " + distribution.getUtilisateur().getPrenom());
         responseDto.setDateDistribution(distribution.getDateDistribution());
+        responseDto.setQuotaAllocation(distribution.getQuotaAllocation().getQuantiteAllouee());
 
-        return ResponseEntity.ok(responseDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
     }
     }
 

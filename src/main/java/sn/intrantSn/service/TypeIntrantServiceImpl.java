@@ -1,6 +1,8 @@
 package sn.intrantSn.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import sn.intrantSn.entity.TypeIntrant;
 import sn.intrantSn.repository.TypeIntrantRepository;
@@ -19,9 +21,7 @@ public class TypeIntrantServiceImpl  implements TypeIntrantService{
     }
 
     @Override
-    public List<TypeIntrant> listerTypeIntrants() {
-        List<TypeIntrant>typeIntrantList = new ArrayList<>();
-        typeIntrantList = typeIntrantRepository.findAll();
-        return typeIntrantList;
+    public Page<TypeIntrant> listerTypeIntrants(Pageable pageable) {
+        return typeIntrantRepository.findAll(pageable);
     }
 }

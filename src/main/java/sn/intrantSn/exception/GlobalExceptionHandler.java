@@ -105,6 +105,17 @@ public class GlobalExceptionHandler {
                         ""
                 ));
     }
+    @ExceptionHandler(TropDeRequetesException.class)
+    public ResponseEntity<ErrorResponse>handleTropDeRequest(TropDeRequetesException ex){
+        return ResponseEntity
+                .status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(new ErrorResponse(
+                        HttpStatus.TOO_MANY_REQUESTS.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
 
     public record  ErrorResponse(int status, String message, LocalDateTime timestamp, String path){}
 }

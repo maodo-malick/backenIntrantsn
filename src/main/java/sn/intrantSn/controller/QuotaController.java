@@ -2,12 +2,15 @@ package sn.intrantSn.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import sn.intrantSn.entity.Campagne;
 import sn.intrantSn.entity.QuotaAllocation;
 import sn.intrantSn.entity.dto.BesoinCampagneDto;
+import sn.intrantSn.entity.dto.QuotaAllocationDto;
+import sn.intrantSn.entity.dto.QuotaAllocationResponseDto;
 import sn.intrantSn.exception.CampagneNotFound;
 import sn.intrantSn.repository.CampagneRepository;
 import sn.intrantSn.repository.QuotaAllocationRepository;
@@ -26,14 +29,14 @@ public class QuotaController {
     private final GenerationQuotaBatchService quotaBatchService;
     @PostMapping("/allouer")
     @PreAuthorize("hasAnyRole('ADMIN','GESTIONNAIRE')")
-    public ResponseEntity<QuotaAllocation>allouerNouveauQuota(@RequestBody @Valid QuotaAllocation quotaAllocation){
+    public ResponseEntity<QuotaAllocationResponseDto> allouerNouveauQuota(@RequestBody @Valid QuotaAllocationDto dto){
         QuotaAllocation quotaCree = quotaService.allouerQuota(
-                quotaAllocation.getCampagne().getId(),
-                quotaAllocation.getQuantiteAllouee(),
-                quotaAllocation.getAgriculteur().getId(),
-                quotaAllocation.getTypeIntrant().getId()
+                dto.getCampagneId(),
+                dto.getQuantiteAllouee(),
+                dto.getAgriculteurId(),
+                dto.getTypeIntrantId()
         );
-        return ResponseEntity.ok(quotaCree);
+        return ResponseEntity.status(HttpStatus.CREATED).body(toDto(quotaCree));
     }
     @PostMapping("/generer/{campagneId}")
     @PreAuthorize("hasAnyRole('ADMIN','DRDR')")
@@ -48,5 +51,14 @@ public class QuotaController {
     public ResponseEntity<List<BesoinCampagneDto>> besoinsCampagne(@PathVariable Long campagneId) {
         return ResponseEntity.ok(quotaAllocationRepository.calculerBesoinsParTypeIntrant(campagneId));
     }
-
+    private QuotaAllocationResponseDto toDto(QuotaAllocation quota) {
+        QuotaAllocationResponseDto dto = new QuotaAllocationResponseDto();
+        dto.setId(quota.getId());
+        dto.setAgriculteurNom(quota.getAgriculteur().getNom());
+        dto.setTypeIntrantLibelle(quota.getTypeIntrant().getLibelle());
+        dto.setCampagneLibelle(quota.getCampagne().getLibelle());
+        dto.setQuantiteAllouee(quota.getQuantiteAllouee());
+        dto.setActif(quota.isActif());
+        return dto;
+    }
 }

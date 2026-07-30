@@ -2,6 +2,7 @@ package sn.intrantSn.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,7 +28,7 @@ public class ReceptionIntrantController {
          responseDto.setReferenceLivraison(reception.getReferenceLivraison());
          responseDto.setHangar(reception.getHangar().getId());
          responseDto.setDateReception(reception.getDateReception());
-         return ResponseEntity.ok(responseDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
 
     }
 }

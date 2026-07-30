@@ -17,6 +17,7 @@ public class DistributionResponseDto {
     private String typeIntrant;
     private Double quotaAllocation;
     private Double quantiteDistribuee;
+    private Double montantAttendu;
     private String hangar;
     private String emetteurDistribution;
     private LocalDateTime dateDistribution;

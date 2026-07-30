@@ -2,6 +2,7 @@ package sn.intrantSn.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -29,6 +30,6 @@ public class AuthController {
         response.setId(utilisateur.getId());
         response.setEmail(utilisateur.getEmail());
         response.setRole(utilisateur.getRole());
-        return ResponseEntity.ok(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
 }
 }

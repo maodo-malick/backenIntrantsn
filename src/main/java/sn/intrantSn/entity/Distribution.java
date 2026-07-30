@@ -17,6 +17,8 @@ public class Distribution {
     private LocalDateTime dateDistribution;
     @Column(nullable = false)
     private String numeroBon;
+    @Column(nullable = true)
+    private Double montantAttendu;
     @ManyToOne
     @JoinColumn(name = "typeIntrant_id")
     private TypeIntrant typeIntrant;
@@ -29,5 +31,6 @@ public class Distribution {
     @ManyToOne
     @JoinColumn(name = "quota_id")
     private QuotaAllocation quotaAllocation;
+
 
 }

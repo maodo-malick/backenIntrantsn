@@ -37,4 +37,22 @@ public class BaremeQuotaServiceImpl implements BaremeQuotaService{
         return nouveauBareme;
     }
 
+    @Override
+    public BaremeQuota creerBareme(Long typeIntrantId, String culturePrincipale, Long campagneId, Double quantiteParHectare, Double prixUnitaire) {
+        if (baremeQuotaRepository.findByTypeIntrantIdAndCulturePrincipaleAndCampagneId(typeIntrantId, culturePrincipale, campagneId).isPresent()) {
+            throw new BaremeDejaExistantException("Bareme déjà existant");
+        }
+        TypeIntrant typeIntrant = typeIntrantRepository.findById(typeIntrantId)
+                .orElseThrow(() -> new TypeIntrantInexistant("Aucun intrant de ce type n'a été trouvé"));
+        Campagne campagne = campagneRepository.findById(campagneId)
+                .orElseThrow(() -> new CampagneNotFound("Campagne clôturée ou non trouvée"));
+
+        BaremeQuota baremeQuota = new BaremeQuota();
+        baremeQuota.setTypeIntrant(typeIntrant);
+        baremeQuota.setCulturePrincipale(culturePrincipale);
+        baremeQuota.setCampagne(campagne);
+        baremeQuota.setQuantiteParHectare(quantiteParHectare);
+        baremeQuota.setPrixUnitaire(prixUnitaire);
+        return baremeQuotaRepository.save(baremeQuota);
+    }
 }

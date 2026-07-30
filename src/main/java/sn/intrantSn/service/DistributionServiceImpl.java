@@ -1,7 +1,9 @@
 package sn.intrantSn.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import sn.intrantSn.entity.QuotaAllocation;
 import sn.intrantSn.entity.Utilisateur;
 import sn.intrantSn.entity.dto.DemandeDistribution;
 import sn.intrantSn.entity.Agriculteur;
@@ -24,10 +26,13 @@ public class DistributionServiceImpl implements DistributionService {
     private final UtilisateurRepository utilisateurRepository;
     private final StockService stockService;
     private final DistributionCacheService cacheService;
+    private final RateLimiterService rateLimiterService;
+    private final BaremeQuotaRepository baremeQuotaRepository;
 
     @Override
     public String initierDistribution(Distribution distribution) {
-
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        rateLimiterService.verifierLimite(email);
         Agriculteur agriculteur = agriculteurRepository.findById(distribution.getAgriculteur().getId())
                 .orElseThrow(() -> new AgriculteurNotFound(
                         "Agriculteur introuvable (ID: " + distribution.getAgriculteur().getId() + ")"));
@@ -93,8 +98,8 @@ public class DistributionServiceImpl implements DistributionService {
         }
 
         Distribution distribution = new Distribution();
-
-        distribution.setAgriculteur(agriculteurRepository.findById(demande.agriculteurId()).orElseThrow());
+        Agriculteur agriculteur =agriculteurRepository.findById(demande.agriculteurId()).orElseThrow();
+        distribution.setAgriculteur(agriculteur);
         distribution.setTypeIntrant(typeIntrantRepository.findById(demande.typeIntrantId()).orElseThrow());
         distribution.setUtilisateur(utilisateurRepository.findById(demande.utilisateurId()).orElseThrow());
         distribution.setQuantiteDistribuee(demande.quantite());
@@ -102,18 +107,32 @@ public class DistributionServiceImpl implements DistributionService {
         String numeroBon = "BON-" + LocalDateTime.now().getYear() + "-" + String.format("%04d", seq);
         distribution.setDateDistribution(LocalDateTime.now());
         distribution.setNumeroBon(numeroBon);
-        Distribution enregistree = distributionRepository.save(distribution);
-        quotaAllocationRepository.findByAgriculteurIdAndTypeIntrantIdAndActifTrue(demande.agriculteurId(), demande.typeIntrantId())
-                .ifPresent(quota -> {
-                    quota.setActif(false);
-                    quotaAllocationRepository.save(quota);
-                });
+        QuotaAllocation quota = quotaAllocationRepository
+                .findByAgriculteurIdAndTypeIntrantIdAndActifTrue(demande.agriculteurId(), demande.typeIntrantId())
+                .orElse(null);
+
+// ... construction de l'objet distribution existante ...
+        distribution.setQuotaAllocation(quota);
+        Double montantAttendu = baremeQuotaRepository
+                .findByTypeIntrantIdAndCulturePrincipaleAndCampagneId(
+                        demande.typeIntrantId(), agriculteur.getCulturePrincipale(), quota.getCampagne().getId())
+                .map(bareme -> bareme.getPrixUnitaire() * demande.quantite())
+                .orElse(null);
+
+        distribution.setMontantAttendu(montantAttendu);
+
+        Distribution enregistre = distributionRepository.save(distribution);
+
+        if (quota != null) {
+            quota.setActif(false);
+            quotaAllocationRepository.save(quota);
+        }
 
         stockService.decrementerStock(demande.typeIntrantId(), demande.hangarId(), demande.quantite());
 
         cacheService.supprimerDemande(reference);
 
-        return enregistree;
+        return enregistre;
     }
     //%d veut dire "insère ici un nombre entier"
     //06 veut dire "sur 6 caractères de large, complète avec des zéros à gauche si le nombre
@@ -121,10 +140,5 @@ public class DistributionServiceImpl implements DistributionService {
     private String genererCodeSMS() {
         int code = new Random().nextInt(1_000_000);
         return String.format("%06d", code);
-    }
-
-    @Override
-    public Distribution enregistrerDistribution(Distribution distribution) {
-        return null;
     }
 }

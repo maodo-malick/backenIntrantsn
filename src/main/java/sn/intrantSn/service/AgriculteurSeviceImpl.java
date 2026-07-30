@@ -1,6 +1,8 @@
 package sn.intrantSn.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import sn.intrantSn.entity.Agriculteur;
 import sn.intrantSn.exception.AgriculteurDejaEnrollerException;
@@ -26,11 +28,12 @@ public class AgriculteurSeviceImpl implements AgriculteurService {
      return agriculteurRepository.save(agriculteur);
     }
 
+
+
+
     @Override
-    public List<Agriculteur> listerParRegion(String region) {
-        List<Agriculteur>agriculteurList = new ArrayList<>();
-        agriculteurList = agriculteurRepository.findAgriculteursByRegion(region);
-        return agriculteurList;
+    public Page<Agriculteur> listerParRegion(String region, Pageable pageable) {
+        return agriculteurRepository.findByRegion(region, pageable);
     }
 
     @Override

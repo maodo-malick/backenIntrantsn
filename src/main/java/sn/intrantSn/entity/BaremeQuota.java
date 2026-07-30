@@ -19,6 +19,8 @@ public class BaremeQuota {
     @Column(nullable = false)
     @Positive(message = "une Valeur Positive")
     private Double quantiteParHectare;
+    @Column(nullable = false)
+    private Double prixUnitaire;
     @ManyToOne
     @JoinColumn(name = "typeIntrant_id")
     private TypeIntrant typeIntrant;

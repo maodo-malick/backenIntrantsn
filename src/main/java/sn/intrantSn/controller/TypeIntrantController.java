@@ -2,6 +2,9 @@ package sn.intrantSn.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -20,14 +23,12 @@ public class TypeIntrantController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TypeIntrant>ajouterTypeIntrant(@RequestBody @Valid TypeIntrant typeIntrant){
         TypeIntrant typeIntrantCree = typeIntrantService.creerTypeIntrant(typeIntrant);
-        return ResponseEntity.ok(typeIntrantCree);
+        return ResponseEntity.status(HttpStatus.CREATED).body(typeIntrantCree);
     }
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<TypeIntrant>>listeTypeIntrant(){
-        List<TypeIntrant>typeIntrantList= new ArrayList<>();
-        typeIntrantList= typeIntrantService.listerTypeIntrants();
-        return ResponseEntity.ok(typeIntrantList);
+    public ResponseEntity<Page<TypeIntrant>>listeTypeIntrant(Pageable pageable){
+        return ResponseEntity.ok( typeIntrantService.listerTypeIntrants(pageable));
     }
 
 }

@@ -4,10 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import sn.intrantSn.entity.Hangar;
-import sn.intrantSn.entity.Stock;
-import sn.intrantSn.entity.TransfertStock;
-import sn.intrantSn.entity.TypeIntrant;
+import sn.intrantSn.entity.*;
 import sn.intrantSn.enums.StatutTransfertEnum;
 import sn.intrantSn.exception.HangarInexistantException;
 import sn.intrantSn.exception.StockInsuffisantException;
@@ -42,6 +39,13 @@ public class TransfertStockServiceImpl implements TransfertStockService {
         }
         if (!hangarDestination.isActif()) {
             throw new HangarInexistantException("Le hangar destination n'est pas actif.");
+        }
+        String email = getEmailUtilisateurConnecte();
+        Utilisateur drdr = utilisateurRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
+
+        if (!drdr.getRegion().equals(hangarSource.getRegion())) {
+            throw new AccessDeniedException("Vous ne pouvez initier un transfert que pour un hangar de votre région.");
         }
 
         TransfertStock transfert = new TransfertStock();
