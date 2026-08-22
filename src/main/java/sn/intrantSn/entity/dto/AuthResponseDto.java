@@ -11,5 +11,6 @@ public class AuthResponseDto {
     private Long id;
     private String email;
     private RoleEnum role;
+    private String region;
 
 }

@@ -1,7 +1,9 @@
 package sn.intrantSn.repository;
 
+import io.micrometer.common.KeyValue;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import sn.intrantSn.entity.Campagne;
 import sn.intrantSn.entity.QuotaAllocation;
 import sn.intrantSn.entity.dto.BesoinCampagneDto;
 
@@ -20,4 +22,7 @@ public interface QuotaAllocationRepository extends BaseCrudRepository<QuotaAlloc
     @Query("SELECT new sn.intrantSn.entity.dto.BesoinCampagneDto(q.typeIntrant.id, q.typeIntrant.libelle, SUM(q.quantiteAllouee)) " +
             "FROM QuotaAllocation q WHERE q.campagne.id = :campagneId GROUP BY q.typeIntrant.id, q.typeIntrant.libelle")
     List<BesoinCampagneDto> calculerBesoinsParTypeIntrant(Long campagneId);
+    List<QuotaAllocation> findByAgriculteurIdAndActifTrue(Long agriculteurId);
+    Long countByCampagne(Campagne campagne);
+    Long countByCampagneAndActifFalse(Campagne campagne);
 }

@@ -5,14 +5,13 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import sn.intrantSn.entity.*;
+import sn.intrantSn.entity.dto.TransfertStockResponseDto;
 import sn.intrantSn.enums.StatutTransfertEnum;
-import sn.intrantSn.exception.HangarInexistantException;
-import sn.intrantSn.exception.StockInsuffisantException;
-import sn.intrantSn.exception.TransfertIntrouvableException;
-import sn.intrantSn.exception.TypeIntrantInexistant;
+import sn.intrantSn.exception.*;
 import sn.intrantSn.repository.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -116,6 +115,25 @@ public class TransfertStockServiceImpl implements TransfertStockService {
         transfert.setStatutTransfertEnum(StatutTransfertEnum.VALIDE);
         return transfertStockRepository.save(transfert);
     }
+    @Override
+    public TransfertStock rejeterTransfert(Long id) {
+        TransfertStock transfert = transfertStockRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Transfert introuvable"));
+        transfert.setStatutTransfertEnum(StatutTransfertEnum.REJETE);
+        return transfertStockRepository.save(transfert);
+    }
+
+    @Override
+    public List<TransfertStock> getTransfertsInitierParDrdr(String emailUtilisateur) {
+        Utilisateur drdr = utilisateurRepository.findByEmail(emailUtilisateur)
+                .orElseThrow(() -> new UtilisateurNotFoundException("Aucun Utilisateur avec cet identifiant"));
+
+        List<TransfertStock> transfertStocks = transfertStockRepository
+                .findByHangarSourceRegionOrderByDateTransfertDesc(drdr.getRegion());
+
+        return transfertStocks;
+    }
+
 
     private String getEmailUtilisateurConnecte() {
         return SecurityContextHolder.getContext().getAuthentication().getName();

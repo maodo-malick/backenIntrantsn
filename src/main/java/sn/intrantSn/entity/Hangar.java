@@ -12,7 +12,7 @@ public class Hangar {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String codeHangar;
     @Column(nullable = false)
     private String nomHangar;
@@ -40,4 +40,7 @@ public class Hangar {
     @ManyToOne
     @JoinColumn(name = "gestionnaire_id")
     private Utilisateur gestionnaire;
+    @ManyToOne
+    @JoinColumn(name = "distributeur_id")
+    private Utilisateur distributeur;
 }

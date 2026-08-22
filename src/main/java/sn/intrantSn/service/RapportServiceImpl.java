@@ -72,8 +72,9 @@ public class RapportServiceImpl implements RapportService {
                 .countByHangarSourceIdAndStatutTransfertEnum(hangarId, StatutTransfertEnum.VALIDE);
 
         return new RapportHangarDto(
+                hangar.getId(),
                 hangar.getNomHangar(),
-                hangar.getGestionnaire() != null ? hangar.getGestionnaire().getNom() : "Non assigné",
+                hangar.getGestionnaire() != null ? hangar.getGestionnaire().getNom()+ " " + hangar.getGestionnaire().getPrenom() : "Non assigné",
                 hangar.getCapaciteStockage(),
                 hangar.isActif(),
                 stocksDto,

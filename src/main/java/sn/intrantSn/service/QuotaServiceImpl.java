@@ -12,6 +12,8 @@ import sn.intrantSn.repository.CampagneRepository;
 import sn.intrantSn.repository.QuotaAllocationRepository;
 import sn.intrantSn.repository.TypeIntrantRepository;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class QuotaServiceImpl implements QuotaService {
@@ -40,6 +42,12 @@ public class QuotaServiceImpl implements QuotaService {
         nouveauQuota.setActif(true);
         return quotaRepository.save(nouveauQuota);
     }
+
+    @Override
+    public List<QuotaAllocation> getQuotasActifsParAgriculteur(Long agriculteurId) {
+      return quotaRepository.findByAgriculteurIdAndActifTrue(agriculteurId);
+    }
+
     public boolean verifierDisponibiliteQuota(Long agriculteurId, Long typeIntrantId, Double quantiteDemandee) {
         QuotaAllocation quota = quotaRepository.findByAgriculteurIdAndTypeIntrantIdAndActifTrue(agriculteurId, typeIntrantId)
                 .orElseThrow(() -> new QuotaIntrouvableException("Aucun quota actif trouvé pour cet agriculteur et ce type d'intrant"));

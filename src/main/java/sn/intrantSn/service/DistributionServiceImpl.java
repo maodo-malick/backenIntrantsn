@@ -18,7 +18,7 @@ import java.util.Random;
 @Service
 @RequiredArgsConstructor
 public class DistributionServiceImpl implements DistributionService {
-
+    private final OrangeSmsService orangeSmsService;
     private final DistributionRepository distributionRepository;
     private final AgriculteurRepository agriculteurRepository;
     private final QuotaAllocationRepository quotaAllocationRepository;
@@ -69,9 +69,10 @@ public class DistributionServiceImpl implements DistributionService {
 
         String reference = cacheService.creerDemande(demande);
 
-        // TODO: envoi SMS réel — pour l'instant on log
-        System.out.println("Code SMS pour agriculteur " + agriculteur.getId() + " : " + code);
-
+        orangeSmsService.envoyerSms(
+                agriculteur.getTelephone(),
+                "Votre code de confirmation IntrantSN : " + code
+        );
         return reference;
     }
 

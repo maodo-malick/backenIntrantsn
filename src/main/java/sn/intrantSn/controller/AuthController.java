@@ -30,6 +30,7 @@ public class AuthController {
         response.setId(utilisateur.getId());
         response.setEmail(utilisateur.getEmail());
         response.setRole(utilisateur.getRole());
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        response.setRegion(utilisateur.getRegion());
+        return ResponseEntity.status(HttpStatus.OK).body(response);
 }
 }

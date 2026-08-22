@@ -3,6 +3,7 @@ package sn.intrantSn.entity.dto;
 import java.util.List;
 
 public record RapportHangarDto(
+        Long HangarId,
         String nomHangar,
         String gestionnaire,
         Double capaciteStockage,

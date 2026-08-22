@@ -3,8 +3,11 @@ package sn.intrantSn.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import sn.intrantSn.entity.Agriculteur;
+import sn.intrantSn.entity.QuotaAllocation;
+import sn.intrantSn.entity.Utilisateur;
 import sn.intrantSn.exception.AgriculteurDejaEnrollerException;
 import sn.intrantSn.exception.AgriculteurNotFound;
 import sn.intrantSn.repository.AgriculteurRepository;
@@ -24,6 +27,7 @@ public class AgriculteurSeviceImpl implements AgriculteurService {
      if (agriculteur.getNumeroNational()!=null && agriculteurRepository.existsByNumeroNational(cni)){
          throw new AgriculteurDejaEnrollerException("Agriculteur déjà enroller");
      }
+
      agriculteur.setDateEnrolement(LocalDateTime.now());
      return agriculteurRepository.save(agriculteur);
     }
@@ -51,4 +55,18 @@ public class AgriculteurSeviceImpl implements AgriculteurService {
         existant.setDateModifiee(LocalDateTime.now());
         return agriculteurRepository.save(existant);
     }
+    @Override
+    public List<Agriculteur> rechercher(String motCle, String region) {
+        return agriculteurRepository
+                .findByRegionAndNomContainingIgnoreCaseOrRegionAndTelephoneContaining(region, motCle, region, motCle);
+    }
+
+    @Override
+    public Agriculteur rechercherParCni(String numeroNational, String region) {
+        return agriculteurRepository
+                .findByNumeroNationalAndRegion(numeroNational, region)
+                .orElseThrow(() -> new AgriculteurNotFound("Aucun agriculteur trouvé pour ce CNI dans votre région."));
+    }
+
+
 }

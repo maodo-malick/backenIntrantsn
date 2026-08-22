@@ -1,6 +1,8 @@
 package sn.intrantSn.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -39,4 +41,10 @@ public class UtilisateurServiceImpl implements UtilisateurService, UserDetailsSe
       }
       return utilisateur;
     }
+
+    @Override
+    public Page<Utilisateur> listerUtilisateur(Pageable pageable) {
+        return utilisateurRepository.findAll(pageable);
+    }
+
 }

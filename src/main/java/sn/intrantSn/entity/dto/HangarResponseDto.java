@@ -10,8 +10,10 @@ public class HangarResponseDto {
     private Double capaciteStockage;
     private String region;
     private String departement;
+    private Double quantiteStockee;
     private String commune;
     private String adresse;
     private Boolean actif;
     private UtilisateurResponseDto gestionnaire;
+    private UtilisateurResponseDto distributeur;
 }

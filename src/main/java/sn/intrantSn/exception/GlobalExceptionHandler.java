@@ -116,6 +116,38 @@ public class GlobalExceptionHandler {
                         ""
                 ));
     }
-
+    @ExceptionHandler(StockInsuffisantException.class)
+    public ResponseEntity<ErrorResponse>handleStockInsuffisant(StockInsuffisantException ex){
+        return  ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse(
+                        HttpStatus.BAD_REQUEST.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+    }
+   @ExceptionHandler(UtilisateurNotFoundException.class)
+   public ResponseEntity<ErrorResponse>handleUtilisateurNotFound(UtilisateurNotFoundException ex){
+        return  ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+   }
+   @ExceptionHandler(HangarNotAssigned.class)
+   public ResponseEntity<ErrorResponse>handleHangarNotAssignedException(HangarNotAssigned ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        ex.getMessage(),
+                        LocalDateTime.now(),
+                        ""
+                ));
+   }
     public record  ErrorResponse(int status, String message, LocalDateTime timestamp, String path){}
 }

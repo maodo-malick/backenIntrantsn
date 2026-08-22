@@ -28,6 +28,7 @@ public class DistributionController {
         return ResponseEntity.ok(reference);
     }
     @PostMapping("/confirmer")
+    @PreAuthorize("hasAnyRole('GESTIONNAIRE','DISTRIBUTEUR','ADMIN')")
     public ResponseEntity<DistributionResponseDto> confirmerDistribution(
             @RequestParam String reference,
             @RequestParam String code) {

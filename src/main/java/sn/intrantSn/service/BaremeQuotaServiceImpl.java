@@ -38,7 +38,7 @@ public class BaremeQuotaServiceImpl implements BaremeQuotaService{
     }
 
     @Override
-    public BaremeQuota creerBareme(Long typeIntrantId, String culturePrincipale, Long campagneId, Double quantiteParHectare, Double prixUnitaire) {
+    public BaremeQuota creerBareme2(Long typeIntrantId, String culturePrincipale, Long campagneId, Double quantiteParHectare, Double prixUnitaire) {
         if (baremeQuotaRepository.findByTypeIntrantIdAndCulturePrincipaleAndCampagneId(typeIntrantId, culturePrincipale, campagneId).isPresent()) {
             throw new BaremeDejaExistantException("Bareme déjà existant");
         }

@@ -25,7 +25,7 @@ public class RapportController {
         return ResponseEntity.ok(rapportService.genererRapportHangar(hangarId));
     }
     @GetMapping("/region/{region}")
-    @PreAuthorize("hasAnyRole('ADMIN','DRDR')")
+    @PreAuthorize("hasAnyRole('DRDR')")
     public ResponseEntity<RapportRegionDto> rapportRegion(@PathVariable String region) {
         return ResponseEntity.ok(rapportService.genererRapportRegion(region));
     }
