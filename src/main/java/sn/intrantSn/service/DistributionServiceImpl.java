@@ -28,6 +28,7 @@ public class DistributionServiceImpl implements DistributionService {
     private final DistributionCacheService cacheService;
     private final RateLimiterService rateLimiterService;
     private final BaremeQuotaRepository baremeQuotaRepository;
+    private final TwilioSmsService twilioSmsService;
 
     @Override
     public String initierDistribution(Distribution distribution) {
@@ -69,7 +70,13 @@ public class DistributionServiceImpl implements DistributionService {
 
         String reference = cacheService.creerDemande(demande);
 
-        orangeSmsService.envoyerSms(
+      /*  orangeSmsService.envoyerSms(
+                agriculteur.getTelephone(),
+                "Votre code de confirmation IntrantSN : " + code
+        );
+
+       */
+        twilioSmsService.envoyerSms(
                 agriculteur.getTelephone(),
                 "Votre code de confirmation IntrantSN : " + code
         );
